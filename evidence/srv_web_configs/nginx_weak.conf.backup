@@ -1,0 +1,49 @@
+# ============================================================
+# BASELINE CONFIG - VOLONTAIREMENT FAIBLE (TD4 - Option A)
+# Objectif : démontrer les vulnérabilités TLS détectables
+# NE JAMAIS UTILISER EN PRODUCTION
+# ============================================================
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    # Pas de redirect HTTP→HTTPS (laissé en clair pour montrer absence de HSTS)
+
+    root /var/www/html;
+    index index.html index.htm;
+    server_name _;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+server {
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
+
+    server_name _;
+
+    # === Certificat ===
+    ssl_certificate     /etc/nginx/ssl/srv-web.crt;
+    ssl_certificate_key /etc/nginx/ssl/srv-web.key;
+
+    # === PROTOCOLES FAIBLES (baseline - à durcir après) ===
+    ssl_protocols TLSv1 TLSv1.1 TLSv1.2 TLSv1.3;
+
+    # === CIPHERS FAIBLES (baseline - inclut RC4, 3DES, NULL...) ===
+    ssl_ciphers ALL:!aNULL:!eNULL;
+    ssl_prefer_server_ciphers off;
+
+    # === PAS de HSTS (absence volontaire) ===
+    # === PAS de OCSP stapling ===
+    # === PAS de session tickets sécurisés ===
+
+    root /var/www/html;
+    index index.html index.htm;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

@@ -1,0 +1,13 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0    26    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/2 403 
+server: nginx
+date: Wed, 22 Apr 2026 13:48:57 GMT
+content-type: application/octet-stream
+content-length: 26
+strict-transport-security: max-age=63072000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+

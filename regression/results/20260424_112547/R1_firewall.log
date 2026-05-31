@@ -1,0 +1,12 @@
+========================================
+R1 — Firewall Default Deny Test
+Time: 2026-04-24 11:25:47
+========================================
+
+[R1.1] HTTPS to srv-web (should work)
+HTTP 000
+❌ FAIL — HTTPS blocked
+
+[R1.2] MySQL 3306 to srv-web (should be blocked)
+✅ PASS — MySQL blocked
+========================================

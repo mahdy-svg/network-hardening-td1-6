@@ -1,0 +1,21 @@
+Status of IKE charon daemon (strongSwan 5.9.13, Linux 6.8.0-100-generic, x86_64):
+  uptime: 49 minutes, since Apr 23 12:59:41 2026
+  malloc: sbrk 3026944, mmap 0, used 1244768, free 1782176
+  worker threads: 11 of 16 idle, 5/0/0/0 working, job queue: 0/0/0/0, scheduled: 3
+  loaded plugins: charon aesni aes rc2 sha2 sha1 md5 mgf1 random nonce x509 revocation constraints pubkey pkcs1 pkcs7 pkcs12 pgp dnskey sshkey pem openssl pkcs8 fips-prf gmp agent xcbc hmac kdf gcm drbg attr kernel-netlink resolve socket-default connmark forecast farp stroke updown eap-identity eap-aka eap-md5 eap-gtc eap-mschapv2 eap-dynamic eap-radius eap-tls eap-ttls eap-peap eap-tnc xauth-generic xauth-eap xauth-pam tnc-tnccs dhcp lookip error-notify certexpire led addrblock unity counters
+Listening IP addresses:
+  10.10.10.1
+  10.10.20.1
+  10.10.99.1
+Connections:
+site-to-site:  10.10.99.1...10.10.99.2  IKEv2, dpddelay=30s
+site-to-site:   local:  [siteA-gw] uses pre-shared key authentication
+site-to-site:   remote: [siteB-gw] uses pre-shared key authentication
+site-to-site:   child:  10.10.10.0/24 === 10.10.20.0/24 TUNNEL, dpdaction=start
+Security Associations (1 up, 0 connecting):
+site-to-site[4]: ESTABLISHED 37 minutes ago, 10.10.99.1[siteA-gw]...10.10.99.2[siteB-gw]
+site-to-site[4]: IKEv2 SPIs: a5842ea2a91044a4_i 00d7199bc135f77e_r*, pre-shared key reauthentication in 18 minutes
+site-to-site[4]: IKE proposal: AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048
+site-to-site{3}:  INSTALLED, TUNNEL, reqid 1, ESP SPIs: c7e95c32_i cab223c8_o
+site-to-site{3}:  AES_CBC_256/HMAC_SHA2_256_128/MODP_2048, 76476 bytes_i (691 pkts, 53s ago), 78230 bytes_o (912 pkts, 2s ago), rekeying in 7 minutes
+site-to-site{3}:   10.10.10.0/24 === 10.10.20.0/24

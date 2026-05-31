@@ -1,0 +1,50 @@
+2026-04-22T21:59:43.356380+00:00 svr-web sshd[1135]: Server listening on 0.0.0.0 port 22.
+2026-04-22T21:59:43.361346+00:00 svr-web sshd[1135]: Server listening on :: port 22.
+2026-04-22T23:01:55.806751+00:00 svr-web sshd[1855]: Connection from 10.10.10.10 port 45688 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:01:55.968461+00:00 svr-web sshd[1855]: Connection closed by authenticating user serveurmahdy 10.10.10.10 port 45688 [preauth]
+2026-04-22T23:02:16.706357+00:00 svr-web sshd[1857]: Connection from 10.10.10.10 port 40058 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:02:16.851167+00:00 svr-web sshd[1857]: User root from 10.10.10.10 not allowed because not listed in AllowUsers
+2026-04-22T23:02:16.868854+00:00 svr-web sshd[1857]: Connection closed by invalid user root 10.10.10.10 port 40058 [preauth]
+2026-04-22T23:02:30.632037+00:00 svr-web sshd[1859]: Connection from 10.10.10.10 port 45830 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:02:30.779208+00:00 svr-web sshd[1859]: Invalid user mahdyclients from 10.10.10.10 port 45830
+2026-04-22T23:02:30.796994+00:00 svr-web sshd[1859]: Connection closed by invalid user mahdyclients 10.10.10.10 port 45830 [preauth]
+2026-04-22T23:03:10.864699+00:00 svr-web sshd[1861]: Connection from 10.10.10.10 port 38090 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:03:11.014579+00:00 svr-web sshd[1861]: Connection closed by authenticating user serveurmahdy 10.10.10.10 port 38090 [preauth]
+2026-04-22T23:03:11.036221+00:00 svr-web sshd[1863]: Connection from 10.10.10.10 port 38094 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:03:11.189055+00:00 svr-web sshd[1863]: User root from 10.10.10.10 not allowed because not listed in AllowUsers
+2026-04-22T23:03:11.205599+00:00 svr-web sshd[1863]: Connection closed by invalid user root 10.10.10.10 port 38094 [preauth]
+2026-04-22T23:03:11.230515+00:00 svr-web sshd[1865]: Connection from 10.10.10.10 port 38102 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:03:11.389734+00:00 svr-web sshd[1865]: Invalid user mahdyclients from 10.10.10.10 port 38102
+2026-04-22T23:03:11.406962+00:00 svr-web sshd[1865]: Connection closed by invalid user mahdyclients 10.10.10.10 port 38102 [preauth]
+2026-04-22T23:03:11.428463+00:00 svr-web sshd[1867]: Connection from 10.10.10.10 port 38104 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:03:11.594113+00:00 svr-web sshd[1867]: Accepted key ED25519 SHA256:zKFpM9mbiIG0yD4eTQxDsSDhvRtZUiJIHKzcSLGLBSo found at /home/serveurmahdy/.ssh/authorized_keys:1
+2026-04-22T23:03:11.600294+00:00 svr-web sshd[1867]: Postponed publickey for serveurmahdy from 10.10.10.10 port 38104 ssh2 [preauth]
+2026-04-22T23:03:11.600874+00:00 svr-web sshd[1867]: Accepted key ED25519 SHA256:zKFpM9mbiIG0yD4eTQxDsSDhvRtZUiJIHKzcSLGLBSo found at /home/serveurmahdy/.ssh/authorized_keys:1
+2026-04-22T23:03:11.609748+00:00 svr-web sshd[1867]: Accepted publickey for serveurmahdy from 10.10.10.10 port 38104 ssh2: ED25519 SHA256:zKFpM9mbiIG0yD4eTQxDsSDhvRtZUiJIHKzcSLGLBSo
+2026-04-22T23:03:11.613149+00:00 svr-web sshd[1867]: pam_unix(sshd:session): session opened for user serveurmahdy(uid=1000) by serveurmahdy(uid=0)
+2026-04-22T23:03:12.331992+00:00 svr-web sshd[1867]: User child is on pid 1947
+2026-04-22T23:03:12.383095+00:00 svr-web sshd[1947]: Starting session: command for serveurmahdy from 10.10.10.10 port 38104 id 0
+2026-04-22T23:03:12.407579+00:00 svr-web sshd[1947]: Close session: user serveurmahdy from 10.10.10.10 port 38104 id 0
+2026-04-22T23:03:12.409083+00:00 svr-web sshd[1947]: Received disconnect from 10.10.10.10 port 38104:11: disconnected by user
+2026-04-22T23:03:12.409246+00:00 svr-web sshd[1947]: Disconnected from user serveurmahdy 10.10.10.10 port 38104
+2026-04-22T23:03:12.409381+00:00 svr-web sshd[1867]: pam_unix(sshd:session): session closed for user serveurmahdy
+2026-04-22T23:04:43.540617+00:00 svr-web sshd[1952]: Connection from 10.10.10.10 port 35792 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:04:43.697325+00:00 svr-web sshd[1952]: Accepted key ED25519 SHA256:zKFpM9mbiIG0yD4eTQxDsSDhvRtZUiJIHKzcSLGLBSo found at /home/serveurmahdy/.ssh/authorized_keys:1
+2026-04-22T23:04:43.703254+00:00 svr-web sshd[1952]: Postponed publickey for serveurmahdy from 10.10.10.10 port 35792 ssh2 [preauth]
+2026-04-22T23:04:43.703805+00:00 svr-web sshd[1952]: Accepted key ED25519 SHA256:zKFpM9mbiIG0yD4eTQxDsSDhvRtZUiJIHKzcSLGLBSo found at /home/serveurmahdy/.ssh/authorized_keys:1
+2026-04-22T23:04:43.711207+00:00 svr-web sshd[1952]: Accepted publickey for serveurmahdy from 10.10.10.10 port 35792 ssh2: ED25519 SHA256:zKFpM9mbiIG0yD4eTQxDsSDhvRtZUiJIHKzcSLGLBSo
+2026-04-22T23:04:43.715102+00:00 svr-web sshd[1952]: pam_unix(sshd:session): session opened for user serveurmahdy(uid=1000) by serveurmahdy(uid=0)
+2026-04-22T23:04:44.262846+00:00 svr-web sshd[1952]: User child is on pid 2009
+2026-04-22T23:04:44.315261+00:00 svr-web sshd[2009]: Starting session: command for serveurmahdy from 10.10.10.10 port 35792 id 0
+2026-04-22T23:04:44.339119+00:00 svr-web sshd[2009]: Received disconnect from 10.10.10.10 port 35792:11: disconnected by user
+2026-04-22T23:04:44.339374+00:00 svr-web sshd[2009]: Disconnected from user serveurmahdy 10.10.10.10 port 35792
+2026-04-22T23:04:44.339640+00:00 svr-web sshd[1952]: pam_unix(sshd:session): session closed for user serveurmahdy
+2026-04-22T23:04:44.359832+00:00 svr-web sshd[2013]: Connection from 10.10.10.10 port 35806 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:04:44.508530+00:00 svr-web sshd[2013]: Connection closed by authenticating user serveurmahdy 10.10.10.10 port 35806 [preauth]
+2026-04-22T23:04:44.529084+00:00 svr-web sshd[2015]: Connection from 10.10.10.10 port 35814 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:04:44.854115+00:00 svr-web sshd[2015]: User root from 10.10.10.10 not allowed because not listed in AllowUsers
+2026-04-22T23:04:44.871795+00:00 svr-web sshd[2015]: Connection closed by invalid user root 10.10.10.10 port 35814 [preauth]
+2026-04-22T23:04:44.892744+00:00 svr-web sshd[2017]: Connection from 10.10.10.10 port 35830 on 10.10.20.10 port 22 rdomain ""
+2026-04-22T23:04:45.041181+00:00 svr-web sshd[2017]: Invalid user mahdyclients from 10.10.10.10 port 35830
+2026-04-22T23:04:45.059548+00:00 svr-web sshd[2017]: Connection closed by invalid user mahdyclients 10.10.10.10 port 35830 [preauth]
+2026-04-22T23:05:06.270494+00:00 svr-web sudo: serveurmahdy : TTY=pts/0 ; PWD=/home/serveurmahdy ; USER=root ; COMMAND=/usr/bin/grep -E 'sshd|Accepted|Failed|Disconnect|publickey|not allowed' /var/log/auth.log

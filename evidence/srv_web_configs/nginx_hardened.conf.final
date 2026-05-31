@@ -1,0 +1,85 @@
+# ============================================================
+# HARDENED CONFIG - TD4 TLS + EDGE CONTROLS
+# ESILV 4A Network Hardening - srv-web.lab.local
+# ============================================================
+
+# Rate limiting zone — 10 MB = ~160 000 IPs trackées
+# Limite : 10 requêtes/sec par IP sur endpoints sensibles
+limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
+
+# Redirection HTTP → HTTPS (pas d'écoute HTTP en clair)
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2 default_server;
+    listen [::]:443 ssl http2 default_server;
+
+    server_name _;
+
+    # === Certificat ===
+    ssl_certificate     /etc/nginx/ssl/srv-web.crt;
+    ssl_certificate_key /etc/nginx/ssl/srv-web.key;
+    ssl_dhparam         /etc/nginx/ssl/dhparam.pem;
+
+    # === PROTOCOLES MODERNES (TLS 1.2 + 1.3 uniquement) ===
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    # === CIPHER SUITES MODERNES (Mozilla "Intermediate") ===
+    # ECDHE = Forward Secrecy, AEAD = GCM/CHACHA20 (pas de CBC)
+    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384;
+    ssl_prefer_server_ciphers on;
+
+    # === COURBES ECDHE (pas de courbes faibles) ===
+    ssl_ecdh_curve X25519:secp384r1:secp256r1;
+
+    # === SESSION TICKETS : disabled (pas de PFS compromise) ===
+    ssl_session_tickets off;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+
+    # === OCSP STAPLING ===
+    ssl_stapling on;
+    ssl_stapling_verify on;
+    resolver 127.0.0.53 valid=300s;
+    resolver_timeout 5s;
+
+    # === HSTS (2 ans, subdomains, preload ready) ===
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
+
+    # === Autres headers de sécurité (bonus) ===
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "no-referrer" always;
+
+    # === Masquer la version nginx ===
+    server_tokens off;
+
+    root /var/www/html;
+    index index.html index.htm;
+
+    # === Edge control #1 : RATE LIMITING sur /api ===
+    location /api {
+        limit_req zone=api_limit burst=5 nodelay;
+        limit_req_status 429;
+        try_files $uri $uri/ =404;
+    }
+
+    # === Edge control #2 : REQUEST FILTERING — bloquer /admin ===
+    location /admin {
+        return 403 "Access forbidden by policy";
+    }
+
+    # === Edge control #3 (bonus) : bloquer patterns d'attaque SQL basiques ===
+    if ($query_string ~* "(union.*select|select.*from|insert.*into|drop.*table)") {
+        return 403 "Suspicious query blocked";
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

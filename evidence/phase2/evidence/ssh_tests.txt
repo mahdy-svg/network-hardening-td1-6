@@ -1,0 +1,26 @@
+=============================================
+TD5 Phase 2 - SSH Hardening Tests
+Date: mer. 22 avril 2026 23:04:43 UTC
+Admin workstation: client (10.10.10.10)
+Target: srv-web (10.10.20.10)
+=============================================
+
+### TEST POS-1 : SSH with authorized key (expected: SUCCESS) ###
+$ ssh -i ~/.ssh/td5_siteB -o PasswordAuthentication=no serveurmahdy@10.10.20.10 'whoami; hostname; date'
+serveurmahdy
+svr-web
+Wed Apr 22 11:04:44 PM UTC 2026
+
+### TEST NEG-1 : Password authentication (expected: DENIED) ###
+$ ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password -o BatchMode=yes serveurmahdy@10.10.20.10
+serveurmahdy@10.10.20.10: Permission denied (publickey).
+
+### TEST NEG-2 : Root login with key (expected: DENIED by PermitRootLogin no) ###
+$ ssh -i ~/.ssh/td5_siteB -o BatchMode=yes root@10.10.20.10
+root@10.10.20.10: Permission denied (publickey).
+
+### TEST NEG-3 : User not in AllowUsers (expected: DENIED) ###
+$ ssh -i ~/.ssh/td5_siteB -o BatchMode=yes mahdyclients@10.10.20.10
+mahdyclients@10.10.20.10: Permission denied (publickey).
+
+=== END OF SSH TESTS ===

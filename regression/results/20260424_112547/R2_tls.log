@@ -1,0 +1,7 @@
+./R2_tls.sh: line 1: !/bin/bash: No such file or directory
+========================================
+R2 — TLS Hardening (legacy disabled)
+Time: 2026-04-24 11:25:55
+========================================
+
+[R2.1] TLS 1.0 should be rejected
